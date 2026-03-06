@@ -1,0 +1,4068 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_dfc8a27184ad7f2c5e56bb6cfa61a7c6 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed; bottom: 40px; left: 40px; z-index:9999; 
+background:white; padding:10px; border:1px solid #ccc; font-size:12px;">
+<b>Map Key</b><br>
+<span style="color:#e31837;">●</span> SCHEELS Stores (2)<br>
+<span style="color:gray;">●</span> TAPPS Schools within 45 miles (88)<br>
+<span style="color:black;">●</span> Other TAPPS Schools (156)
+</div>
+    
+            <div class="folium-map" id="map_dfc8a27184ad7f2c5e56bb6cfa61a7c6" ></div>
+        
+
+
+<script>
+// Ensure SCHEELS store markers render above touched school dots
+(function() {
+  function bringScheelsToFront() {
+    try {
+      Object.values(window).forEach(function(v) {
+        if (v && typeof v.bringToFront === 'function' && v.options) {
+          var c = String(v.options.color || '').toLowerCase();
+          var fc = String(v.options.fillColor || '').toLowerCase();
+          if (c === '#e31837' || fc === '#e31837') {
+            v.bringToFront();
+          }
+        }
+      });
+    } catch (e) {}
+  }
+  setTimeout(bringScheelsToFront, 0);
+  setTimeout(bringScheelsToFront, 300);
+  setTimeout(bringScheelsToFront, 1000);
+})();
+</script>
+</body>
+<script>
+    
+    
+            var map_dfc8a27184ad7f2c5e56bb6cfa61a7c6 = L.map(
+                "map_dfc8a27184ad7f2c5e56bb6cfa61a7c6",
+                {
+                    center: [31.18218080245902, -97.42442692049181],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 6,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_ac1984ed848f1c82f9ae8db93fbd77ee = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ac1984ed848f1c82f9ae8db93fbd77ee.addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            var circle_marker_4e6d6656e86cb30861ad14dbe61ccbbc = L.circleMarker(
+                [33.078904, -96.883978],
+                {"bubblingMouseEvents": true, "color": "#e31837", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e31837", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_4e6d6656e86cb30861ad14dbe61ccbbc.bindTooltip(
+                `<div>
+                     The Colony SCHEELS
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6c9929d0e7641153b0b970ce4ff5c3e6 = L.circleMarker(
+                [30.527747, -97.810085],
+                {"bubblingMouseEvents": true, "color": "#e31837", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e31837", "fillOpacity": 1, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_6c9929d0e7641153b0b970ce4ff5c3e6.bindTooltip(
+                `<div>
+                     Cedar Park SCHEELS
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_27d17bf1ccacf5d4be352c66dbea7067 = L.circleMarker(
+                [32.4804595, -99.7089858],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_27d17bf1ccacf5d4be352c66dbea7067.bindTooltip(
+                `<div>
+                     Abilene Christian School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d9d5729245bc2286f06b6a6210a27e1 = L.circleMarker(
+                [35.1644649, -101.8589287],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_6d9d5729245bc2286f06b6a6210a27e1.bindTooltip(
+                `<div>
+                     Accelerate Christian School-Amarillo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9b354aa54d7d393f6004429cfe72f30b = L.circleMarker(
+                [32.9155182, -96.7705752],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_9b354aa54d7d393f6004429cfe72f30b.bindTooltip(
+                `<div>
+                     Akiba Yavneh Academy of Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_99ca846a39b5850dba895ed7fb11736d = L.circleMarker(
+                [32.915997, -96.799774],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_99ca846a39b5850dba895ed7fb11736d.bindTooltip(
+                `<div>
+                     Alcuin School-Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9ab3cc106cbe4daec2ebb62ce3d656c9 = L.circleMarker(
+                [32.7310574, -97.492097],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_9ab3cc106cbe4daec2ebb62ce3d656c9.bindTooltip(
+                `<div>
+                     All Saints Episcopal School-Fort Worth
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f8d112bb9ea7b16bbfbe3a38827f5a8d = L.circleMarker(
+                [33.5013586, -101.8844943],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_f8d112bb9ea7b16bbfbe3a38827f5a8d.bindTooltip(
+                `<div>
+                     All Saints Episcopal School-Lubbock
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3b16e80f7a83082bf0abcfa622d387bc = L.circleMarker(
+                [32.3213163, -95.342768],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_3b16e80f7a83082bf0abcfa622d387bc.bindTooltip(
+                `<div>
+                     All Saints Episcopal School-Tyler
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1f6b72d318782aff300f9651fc52ca0a = L.circleMarker(
+                [30.6706582, -96.3157538],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_1f6b72d318782aff300f9651fc52ca0a.bindTooltip(
+                `<div>
+                     Allen Academy-Bryan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_94fa77446b9d87a2885ae2e3d89e4764 = L.circleMarker(
+                [30.7004932, -95.6123973],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_94fa77446b9d87a2885ae2e3d89e4764.bindTooltip(
+                `<div>
+                     Alpha Omega Academy-Huntsville
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_996072a554d544318fcc8d828b3d8f58 = L.circleMarker(
+                [30.2779679, -98.8888827],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_996072a554d544318fcc8d828b3d8f58.bindTooltip(
+                `<div>
+                     Ambleside School of Fredericksburg
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bf995481a4391f784809bf0e3ac2f9d3 = L.circleMarker(
+                [29.1806913, -95.4477753],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_bf995481a4391f784809bf0e3ac2f9d3.bindTooltip(
+                `<div>
+                     Angleton Christian School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c87a656099f98165be8f45fe3504d7c8 = L.circleMarker(
+                [27.736093, -97.3874514],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_c87a656099f98165be8f45fe3504d7c8.bindTooltip(
+                `<div>
+                     Annapolis Christian Academy-Corpus Christi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_998e6869c53d6ccf5917c610fcba97ca = L.circleMarker(
+                [29.5227412, -98.5277216],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_998e6869c53d6ccf5917c610fcba97ca.bindTooltip(
+                `<div>
+                     Antonian College Preparatory H.S.-San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dfcc19d1da98908c1af205fc647f9963 = L.circleMarker(
+                [35.1575887, -101.9461295],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_dfcc19d1da98908c1af205fc647f9963.bindTooltip(
+                `<div>
+                     Ascension Academy-Amarillo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a86b053e0b2ff7a9fdced71776a8d72a = L.circleMarker(
+                [32.2048735, -95.8555207],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_a86b053e0b2ff7a9fdced71776a8d72a.bindTooltip(
+                `<div>
+                     Athens Christian Preparatory Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ebed2ccad59e2ec84ca64fcb96085447 = L.circleMarker(
+                [30.3992488, -97.7518561],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_ebed2ccad59e2ec84ca64fcb96085447.bindTooltip(
+                `<div>
+                     Austin Classical School - High School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc3ba89eefdbb8fb785c2956c6ed2d9a = L.circleMarker(
+                [30.2316817, -97.912647],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_dc3ba89eefdbb8fb785c2956c6ed2d9a.bindTooltip(
+                `<div>
+                     Austin Waldorf School-Austin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ca5a43ccc14df5f923ba4a2f1c4f2674 = L.circleMarker(
+                [32.8812632, -97.5764046],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_ca5a43ccc14df5f923ba4a2f1c4f2674.bindTooltip(
+                `<div>
+                     Azle Christian School-Azle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_42b3002bd1ce21843e1516ca30968645 = L.circleMarker(
+                [29.4951231, -95.1497479],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_42b3002bd1ce21843e1516ca30968645.bindTooltip(
+                `<div>
+                     Bay Area Christian School-League City
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c0b8d3adc7ebf8733d2c0613c259d35 = L.circleMarker(
+                [29.7848838, -94.9669103],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_8c0b8d3adc7ebf8733d2c0613c259d35.bindTooltip(
+                `<div>
+                     Baytown Christian Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2834d2d20f818c332989cff52252f393 = L.circleMarker(
+                [29.7833955, -95.8189025],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_2834d2d20f818c332989cff52252f393.bindTooltip(
+                `<div>
+                     Berean Christian Academy-Katy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8098775c46749229c7a9f460383006b2 = L.circleMarker(
+                [32.8297533, -97.2892489],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_8098775c46749229c7a9f460383006b2.bindTooltip(
+                `<div>
+                     Bethesda Christian School-Fort Worth
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_03b61aeb18bce4747395aa459fe98c74 = L.circleMarker(
+                [32.6951808, -96.8511868],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_03b61aeb18bce4747395aa459fe98c74.bindTooltip(
+                `<div>
+                     Bishop Dunne Catholic School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f7ef1fbdccb6c8b7950e04ad8cbedda7 = L.circleMarker(
+                [32.3042413, -95.2851791],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_f7ef1fbdccb6c8b7950e04ad8cbedda7.bindTooltip(
+                `<div>
+                     Bishop Gorman Catholic School-Tyler
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1b43428b8e19eeae0d246b73acdf305a = L.circleMarker(
+                [32.8184375, -96.6820318],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_1b43428b8e19eeae0d246b73acdf305a.bindTooltip(
+                `<div>
+                     Bishop Lynch High School-Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7c2c5bf1e8fe211138049b94579ae0da = L.circleMarker(
+                [31.5597494, -97.1658321],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_7c2c5bf1e8fe211138049b94579ae0da.bindTooltip(
+                `<div>
+                     Bishop Reicher Catholic High School-Waco
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e924709dc465fa4b605fc20e8f2ef29b = L.circleMarker(
+                [29.7942276, -98.4288605],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_e924709dc465fa4b605fc20e8f2ef29b.bindTooltip(
+                `<div>
+                     Bracken Christian School-Bulverde
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b16a1c3b90d925745d09ca2068adb760 = L.circleMarker(
+                [30.6154925, -96.4018663],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_b16a1c3b90d925745d09ca2068adb760.bindTooltip(
+                `<div>
+                     Brazos Christian School-Bryan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_45f883c918268da088645eb0121edd07 = L.circleMarker(
+                [29.0453368, -95.4264031],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_45f883c918268da088645eb0121edd07.bindTooltip(
+                `<div>
+                     Brazosport Christian School-Lake Jackson
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_59138e8c017211e30a59fd1cf0c68e67 = L.circleMarker(
+                [30.3907331, -97.6825928],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_59138e8c017211e30a59fd1cf0c68e67.bindTooltip(
+                `<div>
+                     Brentwood Christian School-Austin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3077512ea1d1bb51c0c4394ce64d9175 = L.circleMarker(
+                [32.9472523, -96.6697487],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_3077512ea1d1bb51c0c4394ce64d9175.bindTooltip(
+                `<div>
+                     Brighter Horizons Academy-Garland
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_80408698a49d24ff3c230e5473cdc32b = L.circleMarker(
+                [29.7993747, -95.7372355],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_80408698a49d24ff3c230e5473cdc32b.bindTooltip(
+                `<div>
+                     British International School of Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e195eeadf3582aa7c31050261525cc5b = L.circleMarker(
+                [32.6705671, -97.1739835],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_e195eeadf3582aa7c31050261525cc5b.bindTooltip(
+                `<div>
+                     Burton Adventist Academy-Arlington
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_796753dca18e4eb290dda10c14252cc2 = L.circleMarker(
+                [30.3554025, -95.4741531],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_796753dca18e4eb290dda10c14252cc2.bindTooltip(
+                `<div>
+                     Calvary Baptist School-Conroe
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c29b0e5b56219d5965f71d9a5a1d8149 = L.circleMarker(
+                [29.5758264, -95.7660342],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_c29b0e5b56219d5965f71d9a5a1d8149.bindTooltip(
+                `<div>
+                     Calvary Episcopal Preparatory-Richmond
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d3eb93657b53c00aa01ac2799d3c0100 = L.circleMarker(
+                [32.8950256, -96.8698348],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_d3eb93657b53c00aa01ac2799d3c0100.bindTooltip(
+                `<div>
+                     Cambridge School of Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce6f7e1e14ddab11a0bd990f5f3198d9 = L.circleMarker(
+                [31.7675358, -106.4938764],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_ce6f7e1e14ddab11a0bd990f5f3198d9.bindTooltip(
+                `<div>
+                     Cathedral High School-El Paso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8def3e9499db2dd48c237ccd86411cca = L.circleMarker(
+                [29.4365066, -98.4850611],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_8def3e9499db2dd48c237ccd86411cca.bindTooltip(
+                `<div>
+                     Central Catholic-San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b1694acc07b46b8a0810b3a31bcde385 = L.circleMarker(
+                [31.039348, -97.4133204],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_b1694acc07b46b8a0810b3a31bcde385.bindTooltip(
+                `<div>
+                     Central Texas Christian School-Temple
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9ff18c5173fe94c89832e53aecab707c = L.circleMarker(
+                [29.8198911, -95.0204426],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_9ff18c5173fe94c89832e53aecab707c.bindTooltip(
+                `<div>
+                     Chinquapin School-Highlands
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0053996a324a6bd21f9c335875234bf0 = L.circleMarker(
+                [32.3896893, -97.3326264],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_0053996a324a6bd21f9c335875234bf0.bindTooltip(
+                `<div>
+                     Chisholm Trail Academy-Keene
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4a67b0a3126f5823b61259b4e679d095 = L.circleMarker(
+                [33.8522122, -98.5134335],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_4a67b0a3126f5823b61259b4e679d095.bindTooltip(
+                `<div>
+                     Christ Academy-Wichita Falls
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_57c1861d1b3f0360e90dd2d96120f746 = L.circleMarker(
+                [33.5437009, -101.9008273],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_57c1861d1b3f0360e90dd2d96120f746.bindTooltip(
+                `<div>
+                     Christ The King Diocesan High School-Lubbock
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_abcc5dc2a24c712e2adfa5409033d1fa = L.circleMarker(
+                [32.562483, -94.7070616],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_abcc5dc2a24c712e2adfa5409033d1fa.bindTooltip(
+                `<div>
+                     Christian Heritage Classical School-Longview
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a8bf68542a718b213c663cc24ff0666 = L.circleMarker(
+                [32.6421229, -97.4040442],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_9a8bf68542a718b213c663cc24ff0666.bindTooltip(
+                `<div>
+                     Christian Life Preparatory School-Fort Worth
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_98b711a465fae6d320ef9744a2d9730a = L.circleMarker(
+                [34.2379055, -96.2203484],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_98b711a465fae6d320ef9744a2d9730a.bindTooltip(
+                `<div>
+                     Classical School of Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ff81180cb36cbf6b18ebad06cfcadf6b = L.circleMarker(
+                [30.4352081, -97.6474284],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_ff81180cb36cbf6b18ebad06cfcadf6b.bindTooltip(
+                `<div>
+                     Concordia High School-Pflugerville
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a4296b84c0d462110f34bfc436188c60 = L.circleMarker(
+                [30.0998604, -95.6061877],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_a4296b84c0d462110f34bfc436188c60.bindTooltip(
+                `<div>
+                     Concordia Lutheran High School-Tomball
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f262ce7ce6b0331bbae63a5988be13a1 = L.circleMarker(
+                [33.0228462, -97.1071049],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_f262ce7ce6b0331bbae63a5988be13a1.bindTooltip(
+                `<div>
+                     Coram Deo Academy-Flower Mound
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c3d20a8c61422b9fe34746145f781a23 = L.circleMarker(
+                [33.1102843, -96.7515551],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_c3d20a8c61422b9fe34746145f781a23.bindTooltip(
+                `<div>
+                     Coram Deo Academy-Plano
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5f2e14753ad4ba1f602019197f39a5f4 = L.circleMarker(
+                [32.438184, -97.7000085],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_5f2e14753ad4ba1f602019197f39a5f4.bindTooltip(
+                `<div>
+                     Cornerstone Christian Academy-Granbury
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6f942d52e56d9ace61655ad91794c9f5 = L.circleMarker(
+                [33.19085, -96.6218096],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_6f942d52e56d9ace61655ad91794c9f5.bindTooltip(
+                `<div>
+                     Cornerstone Christian Academy-McKinney
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_562d6ece2f52357be6d2580dacc580f8 = L.circleMarker(
+                [31.4694616, -100.4654263],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_562d6ece2f52357be6d2580dacc580f8.bindTooltip(
+                `<div>
+                     Cornerstone Christian-San Angelo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a8b7a51e865ce07058634a36934bd0cb = L.circleMarker(
+                [29.9478741, -95.6499477],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_a8b7a51e865ce07058634a36934bd0cb.bindTooltip(
+                `<div>
+                     Covenant Academy-Cypress
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f9e42eda2dd0dc4611128efcc13abccb = L.circleMarker(
+                [32.8670103, -97.155122],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_f9e42eda2dd0dc4611128efcc13abccb.bindTooltip(
+                `<div>
+                     Covenant Christian Academy-Colleyville
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_469b7c79eed3d43490a51e7c400a7923 = L.circleMarker(
+                [30.3754354, -95.4880068],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_469b7c79eed3d43490a51e7c400a7923.bindTooltip(
+                `<div>
+                     Covenant Christian School-Conroe
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_47cbdc321bcdfcdbbe5ff129fc63e9a5 = L.circleMarker(
+                [32.7437051, -97.4982245],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_47cbdc321bcdfcdbbe5ff129fc63e9a5.bindTooltip(
+                `<div>
+                     Covenant Classical-Fort Worth
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d4fb45c686a2d594d3291d54e0b20700 = L.circleMarker(
+                [30.0286896, -95.2288698],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_d4fb45c686a2d594d3291d54e0b20700.bindTooltip(
+                `<div>
+                     Covenant Preparatory-Kingwood
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dc72e1c072e0c5265fd1f7b90f76ca33 = L.circleMarker(
+                [32.7301247, -96.6552239],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_dc72e1c072e0c5265fd1f7b90f76ca33.bindTooltip(
+                `<div>
+                     Cristo Rey College Prep-Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b811686ce285b0512c15bcb00b089a79 = L.circleMarker(
+                [29.950289, -95.5862624],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_b811686ce285b0512c15bcb00b089a79.bindTooltip(
+                `<div>
+                     Cypress Christian School-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7bfc95fd00e3680166596762629d7734 = L.circleMarker(
+                [32.8313552, -96.6263094],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_7bfc95fd00e3680166596762629d7734.bindTooltip(
+                `<div>
+                     Dallas Christian School-Mesquite
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5662bf46ea1f86b8f43dfe99954d6095 = L.circleMarker(
+                [32.9911574, -96.7581327],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_5662bf46ea1f86b8f43dfe99954d6095.bindTooltip(
+                `<div>
+                     Dallas International School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dcc8510ec16cdbbe2a4946511d7fa17f = L.circleMarker(
+                [32.9062724, -96.7628766],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_dcc8510ec16cdbbe2a4946511d7fa17f.bindTooltip(
+                `<div>
+                     Dallas Lutheran School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_41777a44f62462a41cbdf648a30abea5 = L.circleMarker(
+                [33.2346699, -97.1092344],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_41777a44f62462a41cbdf648a30abea5.bindTooltip(
+                `<div>
+                     Denton Calvary Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_cbe0ed07c1443661da6d6c53168f242b = L.circleMarker(
+                [29.4838733, -95.5105725],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_cbe0ed07c1443661da6d6c53168f242b.bindTooltip(
+                `<div>
+                     Divine Savior Academy-Missouri City
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9a05f679cab564d46314da9632e56670 = L.circleMarker(
+                [31.5301494, -97.2001824],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_9a05f679cab564d46314da9632e56670.bindTooltip(
+                `<div>
+                     Eagle Christian Academy-Waco
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7afe06c455c7952bf847d2c4eb7743c8 = L.circleMarker(
+                [32.9709784, -96.8032028],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_7afe06c455c7952bf847d2c4eb7743c8.bindTooltip(
+                `<div>
+                     Fairhill-Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1091559760f047adf543f681b80863ae = L.circleMarker(
+                [29.9197674, -96.240606],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_1091559760f047adf543f681b80863ae.bindTooltip(
+                `<div>
+                     Faith Academy of Bellville
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_113f8d18e429ab61bed9ee1fa647003d = L.circleMarker(
+                [30.5788417, -98.2291601],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_113f8d18e429ab61bed9ee1fa647003d.bindTooltip(
+                `<div>
+                     Faith Academy of Marble Falls
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a10a09cc11b8f471c46d34f5b7ead667 = L.circleMarker(
+                [28.8391556, -96.9900062],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_a10a09cc11b8f471c46d34f5b7ead667.bindTooltip(
+                `<div>
+                     Faith Academy-Victoria
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_345cb1bd78b7332b4b94254231dccb90 = L.circleMarker(
+                [30.0573079, -96.9197145],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_345cb1bd78b7332b4b94254231dccb90.bindTooltip(
+                `<div>
+                     Faith Lutheran High School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7c5dc9600b659f51e6d7e2ef0caf3c6c = L.circleMarker(
+                [29.8052539, -95.79776],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_7c5dc9600b659f51e6d7e2ef0caf3c6c.bindTooltip(
+                `<div>
+                     Faith West Academy-Katy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4d8b791d67c7e2331af37f3cc1a8e001 = L.circleMarker(
+                [29.7815045, -95.157468],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_4d8b791d67c7e2331af37f3cc1a8e001.bindTooltip(
+                `<div>
+                     Family Christian Academy-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b2d71fb17cf9cfc445ef663ce19bddb0 = L.circleMarker(
+                [32.6584499, -97.2282945],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_b2d71fb17cf9cfc445ef663ce19bddb0.bindTooltip(
+                `<div>
+                     Fellowship Academy-Kennedale
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_60f3d23be5fd5ed31683dc41b1a730f4 = L.circleMarker(
+                [32.7905203, -96.6791826],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_60f3d23be5fd5ed31683dc41b1a730f4.bindTooltip(
+                `<div>
+                     First Baptist Academy-Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_11e30e152551ad59070ca34cf2d1c18f = L.circleMarker(
+                [29.5506347, -98.3014402],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_11e30e152551ad59070ca34cf2d1c18f.bindTooltip(
+                `<div>
+                     First Baptist Academy-Universal City
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8c7c7956198509690e1ed04903038f0b = L.circleMarker(
+                [29.6488275, -95.1234445],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_8c7c7956198509690e1ed04903038f0b.bindTooltip(
+                `<div>
+                     First Baptist Christian Academy-Pasadena
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aaa31630f7b296824ea747581c3a1ea8 = L.circleMarker(
+                [25.9217463, -97.4966387],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_aaa31630f7b296824ea747581c3a1ea8.bindTooltip(
+                `<div>
+                     First Baptist School-Brownsville
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05c24fcf4b525a7b45a7a86ef35b99f4 = L.circleMarker(
+                [31.8497907, -102.3726808],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_05c24fcf4b525a7b45a7a86ef35b99f4.bindTooltip(
+                `<div>
+                     First Odessa Christian Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4550d0d6d27102a34e3169533854342b = L.circleMarker(
+                [29.6301205, -95.6151784],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_4550d0d6d27102a34e3169533854342b.bindTooltip(
+                `<div>
+                     Fort Bend Christian Academy-Sugar Land
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bb3a735a2691d613a4d82a2cf6298bf5 = L.circleMarker(
+                [32.8567123, -97.2199037],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_bb3a735a2691d613a4d82a2cf6298bf5.bindTooltip(
+                `<div>
+                     Fort Worth Christian
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ee598945d82cded3aa095cdc08f5aea = L.circleMarker(
+                [30.0646687, -95.4029623],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_3ee598945d82cded3aa095cdc08f5aea.bindTooltip(
+                `<div>
+                     Founders Christian School-Spring
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c6e719614b9aaa7f48eb17c22ba264d = L.circleMarker(
+                [30.0866456, -95.4900323],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_5c6e719614b9aaa7f48eb17c22ba264d.bindTooltip(
+                `<div>
+                     Frassati Catholic High School-Spring
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_473583d96860852138bd60fc82e09761 = L.circleMarker(
+                [32.9243118, -96.6258957],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_473583d96860852138bd60fc82e09761.bindTooltip(
+                `<div>
+                     Garland Christian Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3eccdd47d491e65a2f151e02b5aad8ae = L.circleMarker(
+                [29.3669023, -98.616487],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_3eccdd47d491e65a2f151e02b5aad8ae.bindTooltip(
+                `<div>
+                     Gateway Christian School-San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b6fa952de48656111f4252c578d64032 = L.circleMarker(
+                [29.7490845, -98.6918097],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_b6fa952de48656111f4252c578d64032.bindTooltip(
+                `<div>
+                     Geneva School of Boerne
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ba63c322b13cc3a01d108d02de3708c4 = L.circleMarker(
+                [30.1712022, -96.9026845],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_ba63c322b13cc3a01d108d02de3708c4.bindTooltip(
+                `<div>
+                     Giddings State School / Lone Star High School Southeast
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ae315ae517603c6630a17764e5c6d71c = L.circleMarker(
+                [29.5797946, -95.1511992],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_ae315ae517603c6630a17764e5c6d71c.bindTooltip(
+                `<div>
+                     Grace Christian Academy-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_155057c1dd57b88e32720132fe7874a4 = L.circleMarker(
+                [32.3105807, -95.2605177],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_155057c1dd57b88e32720132fe7874a4.bindTooltip(
+                `<div>
+                     Grace Community School-Tyler
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8f16dbac235c4c53840197cb2ae2eb79 = L.circleMarker(
+                [32.6732075, -97.1597267],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_8f16dbac235c4c53840197cb2ae2eb79.bindTooltip(
+                `<div>
+                     Grace Prep Academy-Arlington
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_00f5d5420e65122ce976151b11ca6e0e = L.circleMarker(
+                [32.9334708, -97.0687548],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_00f5d5420e65122ce976151b11ca6e0e.bindTooltip(
+                `<div>
+                     Grapevine Faith Christian School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_150437d8f59f04def516ae3875e1fffc = L.circleMarker(
+                [33.0854564, -96.0819916],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_150437d8f59f04def516ae3875e1fffc.bindTooltip(
+                `<div>
+                     Greenville Christian School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6b6da5ac4325e1c8613c41f3253e6869 = L.circleMarker(
+                [26.3140633, -98.2065611],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_6b6da5ac4325e1c8613c41f3253e6869.bindTooltip(
+                `<div>
+                     Harvest Christian Academy-Edinburg
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_332ccfd63142d288afe0b7f81ea0cfe9 = L.circleMarker(
+                [32.9363651, -97.2499675],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_332ccfd63142d288afe0b7f81ea0cfe9.bindTooltip(
+                `<div>
+                     Harvest Christian Academy-Keller
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_091088a6f37c74076f5f1467f40844a4 = L.circleMarker(
+                [32.9147325, -96.4562125],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_091088a6f37c74076f5f1467f40844a4.bindTooltip(
+                `<div>
+                     Heritage Christian Academy-Rockwall
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2413df9b7ee6765f27f6c518bc8be762 = L.circleMarker(
+                [30.261756, -98.8995906],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_2413df9b7ee6765f27f6c518bc8be762.bindTooltip(
+                `<div>
+                     Heritage School-Fredericksburg
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb34940519be7f097166fcdfa3d5fb7d = L.circleMarker(
+                [30.4645746, -97.8191756],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_fb34940519be7f097166fcdfa3d5fb7d.bindTooltip(
+                `<div>
+                     Hill Country Christian High School-Austin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f1f504e7f8b7933b0b6ef49570232adb = L.circleMarker(
+                [29.8884983, -97.9083179],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_f1f504e7f8b7933b0b6ef49570232adb.bindTooltip(
+                `<div>
+                     Hill Country Christian School-San Marcos
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_151b51f660dc9a0cb210278b1cb0bcbb = L.circleMarker(
+                [35.1709924, -101.8600497],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_151b51f660dc9a0cb210278b1cb0bcbb.bindTooltip(
+                `<div>
+                     Holy Cross Catholic Academy-Amarillo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2597e1869f1ced9ef51d3858d296272f = L.circleMarker(
+                [32.0478316, -102.0424386],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_2597e1869f1ced9ef51d3858d296272f.bindTooltip(
+                `<div>
+                     Holy Cross Catholic High School-Midland
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bc946c3189dcd67f84b55883a5f8ba78 = L.circleMarker(
+                [29.4404116, -98.5570082],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_bc946c3189dcd67f84b55883a5f8ba78.bindTooltip(
+                `<div>
+                     Holy Cross of San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ae7348cf6e5ecea9655c2e49cb9ddc8 = L.circleMarker(
+                [31.1189284, -97.4123265],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_8ae7348cf6e5ecea9655c2e49cb9ddc8.bindTooltip(
+                `<div>
+                     Holy Trinity Catholic High School-Temple
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f2a988fbab54222bd38897b52902f541 = L.circleMarker(
+                [29.9741763, -95.6007578],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_f2a988fbab54222bd38897b52902f541.bindTooltip(
+                `<div>
+                     Houston Adventist Academy-Cypress
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3895ab9d5936df1307b0693888213d2e = L.circleMarker(
+                [30.4082525, -97.7298812],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_3895ab9d5936df1307b0693888213d2e.bindTooltip(
+                `<div>
+                     Hyde Park High School-Austin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3531ad147407a141b8f46b9a66588a69 = L.circleMarker(
+                [29.5899843, -95.1756029],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_3531ad147407a141b8f46b9a66588a69.bindTooltip(
+                `<div>
+                     Iman Academy Southeast-Webster
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ce8ddd7ca6d64c40a8d8dc21a112fcd6 = L.circleMarker(
+                [27.762342, -97.392177],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_ce8ddd7ca6d64c40a8d8dc21a112fcd6.bindTooltip(
+                `<div>
+                     Incarnate Word Academy-Corpus Christi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b8691671d55fc51ed0f9814b97f7c8f4 = L.circleMarker(
+                [29.4664616, -98.4758646],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_b8691671d55fc51ed0f9814b97f7c8f4.bindTooltip(
+                `<div>
+                     Incarnate Word High School-San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c2609f8edf27ee518fa46c10040f9dc0 = L.circleMarker(
+                [29.7561097, -95.3572857],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_c2609f8edf27ee518fa46c10040f9dc0.bindTooltip(
+                `<div>
+                     Incarnate Word-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_73f633ba6836e29e37bff36c9dcdb1da = L.circleMarker(
+                [31.7814124, -106.346144],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_73f633ba6836e29e37bff36c9dcdb1da.bindTooltip(
+                `<div>
+                     Jesus Chapel School-El Paso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f815ce90fd31c4b35a533d3a7f6091af = L.circleMarker(
+                [29.6445494, -98.2271676],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_f815ce90fd31c4b35a533d3a7f6091af.bindTooltip(
+                `<div>
+                     John Paul II Catholic High School-Schertz
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ba666089b7b5973f375507e733c2fd8 = L.circleMarker(
+                [33.0117543, -96.7647903],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_3ba666089b7b5973f375507e733c2fd8.bindTooltip(
+                `<div>
+                     John Paul II-Plano
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1cfe2a0a8eb9bb2c3de9399b2d3464cd = L.circleMarker(
+                [26.1537918, -98.3256351],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_1cfe2a0a8eb9bb2c3de9399b2d3464cd.bindTooltip(
+                `<div>
+                     Juan Diego Academy-Mission
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_afb225de4bd9c0106632a8fca92cf60b = L.circleMarker(
+                [29.4522257, -98.4928011],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_afb225de4bd9c0106632a8fca92cf60b.bindTooltip(
+                `<div>
+                     Keystone School-San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d937c21a5fdf9732e8a01e7e3b5b1a1a = L.circleMarker(
+                [32.6236665, -96.8717438],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_d937c21a5fdf9732e8a01e7e3b5b1a1a.bindTooltip(
+                `<div>
+                     Kingdom Collegiate Academy-DeSoto
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fe605274c5ae5253b9e71c66ba9a4f08 = L.circleMarker(
+                [33.5368277, -101.9338291],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_fe605274c5ae5253b9e71c66ba9a4f08.bindTooltip(
+                `<div>
+                     Kingdom Preparatory Academy-Lubbock
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e1980fa2e77c75b0c310af36c9eaf3ff = L.circleMarker(
+                [32.881533, -97.427404],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_e1980fa2e77c75b0c310af36c9eaf3ff.bindTooltip(
+                `<div>
+                     Lake Country Christian School-Fort Worth
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8e27993faae8ddbe2c2efc5dd759864f = L.circleMarker(
+                [32.8228096, -96.7491048],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_8e27993faae8ddbe2c2efc5dd759864f.bindTooltip(
+                `<div>
+                     Lakehill Prep School-Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8702279eb76798f6921a6ecb2b90a691 = L.circleMarker(
+                [30.1345532, -94.2037667],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_8702279eb76798f6921a6ecb2b90a691.bindTooltip(
+                `<div>
+                     Legacy Christian Academy-Beaumont
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9539230f7b4bf2c4a6174597055e9d1e = L.circleMarker(
+                [29.4095106, -98.6571007],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_9539230f7b4bf2c4a6174597055e9d1e.bindTooltip(
+                `<div>
+                     Legacy Christian Academy-San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b86ee4a408c7cf4568c585dc04b1058a = L.circleMarker(
+                [33.1314607, -96.8441178],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_b86ee4a408c7cf4568c585dc04b1058a.bindTooltip(
+                `<div>
+                     Legacy Christian HS-Frisco
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_25d07ab0bffc8f4152b7b6229b48d4cf = L.circleMarker(
+                [30.2178187, -95.5563725],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_25d07ab0bffc8f4152b7b6229b48d4cf.bindTooltip(
+                `<div>
+                     Legacy Preparatory Christian Academy-The Woodlands
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_572ac8f8bfc639b48f444177be5640df = L.circleMarker(
+                [32.9900662, -97.2348922],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_572ac8f8bfc639b48f444177be5640df.bindTooltip(
+                `<div>
+                     Liberty Christian School-Argyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b65969d09e5e0d349538a7ab4f76cef1 = L.circleMarker(
+                [30.3644875, -95.4871666],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_b65969d09e5e0d349538a7ab4f76cef1.bindTooltip(
+                `<div>
+                     Lifestyle Christian School-Conroe
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2fb26f7cee0c95963d0afbb42d04a4ce = L.circleMarker(
+                [31.5550385, -97.1275413],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_2fb26f7cee0c95963d0afbb42d04a4ce.bindTooltip(
+                `<div>
+                     Live Oak Classical School-Waco
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_57da5252acea31f4ea6f0cfbd9d526de = L.circleMarker(
+                [29.7421595, -98.448606],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_57da5252acea31f4ea6f0cfbd9d526de.bindTooltip(
+                `<div>
+                     Living Rock Academy-Bulverde
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7180021ba47029a92203cc56559f0a01 = L.circleMarker(
+                [29.6251682, -95.5948831],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_7180021ba47029a92203cc56559f0a01.bindTooltip(
+                `<div>
+                     Logos Preparatory Academy-Sugar Land
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_321479abb8210c5f3a773407286ce03a = L.circleMarker(
+                [33.6253003, -97.0903913],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_321479abb8210c5f3a773407286ce03a.bindTooltip(
+                `<div>
+                     Lone Star High School North-Gainesville
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9107605985315c05a0e8917ec5e7f6f8 = L.circleMarker(
+                [32.5135636, -94.7229026],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_9107605985315c05a0e8917ec5e7f6f8.bindTooltip(
+                `<div>
+                     Longview Christian School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_230981d7df9ed706f151d339c5924c2e = L.circleMarker(
+                [31.78714, -106.4339618],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_230981d7df9ed706f151d339c5924c2e.bindTooltip(
+                `<div>
+                     Loretto Academy-El Paso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4cbccf83ceb9b142ce4ddf322b7de8fe = L.circleMarker(
+                [33.5700879, -101.9347212],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_4cbccf83ceb9b142ce4ddf322b7de8fe.bindTooltip(
+                `<div>
+                     Lubbock Christian School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f5278112e4ffffc65908161899db8a8d = L.circleMarker(
+                [33.0843098, -96.5829252],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_f5278112e4ffffc65908161899db8a8d.bindTooltip(
+                `<div>
+                     Lucas Christian Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9d8c02045d9d46ffd82f17a357c10e9a = L.circleMarker(
+                [29.8179128, -95.4197286],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_9d8c02045d9d46ffd82f17a357c10e9a.bindTooltip(
+                `<div>
+                     Lutheran High North-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4acc8930b2a14fdeeac88456bb0d416d = L.circleMarker(
+                [29.6114632, -98.628377],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_4acc8930b2a14fdeeac88456bb0d416d.bindTooltip(
+                `<div>
+                     Lutheran High School-San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_911789a7c7a72f2997465794fdc0e961 = L.circleMarker(
+                [29.5865772, -95.1897571],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_911789a7c7a72f2997465794fdc0e961.bindTooltip(
+                `<div>
+                     Lutheran South Academy-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fa38ac4152e656184da8490dbfaa3cce = L.circleMarker(
+                [29.7902595, -95.6621356],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_fa38ac4152e656184da8490dbfaa3cce.bindTooltip(
+                `<div>
+                     Lycee International de Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_97e8211f811b7760624e876d26ddb764 = L.circleMarker(
+                [31.7552269, -106.4819044],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_97e8211f811b7760624e876d26ddb764.bindTooltip(
+                `<div>
+                     Lydia Patterson Institute-El Paso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_692a4405914865cd25aeab37e882a762 = L.circleMarker(
+                [26.1986502, -98.0945834],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_692a4405914865cd25aeab37e882a762.bindTooltip(
+                `<div>
+                     Macedonian Christian Academy-Alamo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_88af74d5cafccfc4f57e7f1ed47d6145 = L.circleMarker(
+                [33.2038556, -96.6591358],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_88af74d5cafccfc4f57e7f1ed47d6145.bindTooltip(
+                `<div>
+                     McKinney Christian Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_de77b9021932a63cb938cfdd317497e0 = L.circleMarker(
+                [29.7394595, -95.4807201],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_de77b9021932a63cb938cfdd317497e0.bindTooltip(
+                `<div>
+                     Memorial Lutheran School-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5fd0be641c2f8b2a51559f0168cd3c1a = L.circleMarker(
+                [32.7820213, -97.3194963],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_5fd0be641c2f8b2a51559f0168cd3c1a.bindTooltip(
+                `<div>
+                     Mercy Culture Preparatory-Fort Worth
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_38e9ba6ae21358b9736832c383e1c6af = L.circleMarker(
+                [32.0099102, -102.1155816],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_38e9ba6ae21358b9736832c383e1c6af.bindTooltip(
+                `<div>
+                     Midland Christian School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_46bf99bd197efad3149c11f611329a16 = L.circleMarker(
+                [32.05195, -102.1256502],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_46bf99bd197efad3149c11f611329a16.bindTooltip(
+                `<div>
+                     Midland Classical Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_273ec5289c6fd1295ce3257e413ff945 = L.circleMarker(
+                [30.0615683, -94.1592341],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_273ec5289c6fd1295ce3257e413ff945.bindTooltip(
+                `<div>
+                     Monsignor Kelly Catholic High School-Beaumont
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7442df5b51a93c9e7760120a2ff4025b = L.circleMarker(
+                [32.5804605, -97.3362694],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_7442df5b51a93c9e7760120a2ff4025b.bindTooltip(
+                `<div>
+                     Nazarene Christian Academy-Crowley
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_91b1bd18dcf679e3a3bd5fe4606e969f = L.circleMarker(
+                [29.7186808, -98.1835772],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_91b1bd18dcf679e3a3bd5fe4606e969f.bindTooltip(
+                `<div>
+                     New Braunfels Christian Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_39ecad1e98f8c45ac559a0fe005016ba = L.circleMarker(
+                [32.7614068, -97.2567016],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_39ecad1e98f8c45ac559a0fe005016ba.bindTooltip(
+                `<div>
+                     Nolan Catholic High School-Fort Worth
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7d9da07dea3aece81c2cc75289ef560b = L.circleMarker(
+                [32.9955256, -96.7280488],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_7d9da07dea3aece81c2cc75289ef560b.bindTooltip(
+                `<div>
+                     North Dallas Adventist Academy HS-Richardson
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5149b4c9d0d71ee2216e268daf1fb3ee = L.circleMarker(
+                [29.9860096, -95.4905116],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_5149b4c9d0d71ee2216e268daf1fb3ee.bindTooltip(
+                `<div>
+                     Northland Christian High School-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8444651770ae618ea3ee3e15c3cba963 = L.circleMarker(
+                [32.6698316, -97.1674007],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_8444651770ae618ea3ee3e15c3cba963.bindTooltip(
+                `<div>
+                     Northstar School-Arlington
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5ab86426d82a3cdba61d4f78c037bcb9 = L.circleMarker(
+                [29.2971092, -94.7901969],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_5ab86426d82a3cdba61d4f78c037bcb9.bindTooltip(
+                `<div>
+                     O'Connell College Preparatory HS-Galveston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2b485d678b5812650211155d322e6fb0 = L.circleMarker(
+                [29.9888558, -99.0971147],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_2b485d678b5812650211155d322e6fb0.bindTooltip(
+                `<div>
+                     Our Lady of the Hills-Kerrville
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5aaf10ea9bc5062c3757ae21e27dea87 = L.circleMarker(
+                [32.530776, -96.8826347],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_5aaf10ea9bc5062c3757ae21e27dea87.bindTooltip(
+                `<div>
+                     Ovilla Christian High School-Red Oak
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e2ba3105aedfd1a0fca2b50ce6dcb518 = L.circleMarker(
+                [32.7220366, -97.1438912],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_e2ba3105aedfd1a0fca2b50ce6dcb518.bindTooltip(
+                `<div>
+                     Pantego Christian Academy-Arlington
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8567d7ee3b189527c7079b2efb8ba8e4 = L.circleMarker(
+                [32.9351442, -96.8431746],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_8567d7ee3b189527c7079b2efb8ba8e4.bindTooltip(
+                `<div>
+                     Parish Episcopal School-Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b98d979417953ce68f3d82aee4798b6f = L.circleMarker(
+                [32.8235341, -96.2471155],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_b98d979417953ce68f3d82aee4798b6f.bindTooltip(
+                `<div>
+                     Poetry Community Christian School-Terrell
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6b5fc4b3f3430a98082bc7031e4258e0 = L.circleMarker(
+                [27.390615, -97.8224062],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_6b5fc4b3f3430a98082bc7031e4258e0.bindTooltip(
+                `<div>
+                     Presbyterian Pan American School-Kingsville
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c1d1664e1879c469c10bb344a8a45d97 = L.circleMarker(
+                [33.2464364, -96.8131085],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_c1d1664e1879c469c10bb344a8a45d97.bindTooltip(
+                `<div>
+                     Prestonwood Christian Academy North-Prosper
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_22d7d1ee1e20f7b5a4c0c0d3c53411af = L.circleMarker(
+                [33.0282427, -96.8467175],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_22d7d1ee1e20f7b5a4c0c0d3c53411af.bindTooltip(
+                `<div>
+                     Prestonwood Christian Academy-Plano
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6b35299381d5a58fe656735e5ed35135 = L.circleMarker(
+                [33.0201613, -96.8426864],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_6b35299381d5a58fe656735e5ed35135.bindTooltip(
+                `<div>
+                     Prince of Peace Christian School-Carrollton
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9778258064834cfdea2df0b34b4dbb7e = L.circleMarker(
+                [32.8353023, -96.369408],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_9778258064834cfdea2df0b34b4dbb7e.bindTooltip(
+                `<div>
+                     Providence Academy-Rockwall
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_48eee7dc130e7fac8131f1133a916de5 = L.circleMarker(
+                [29.4351103, -98.4855884],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_48eee7dc130e7fac8131f1133a916de5.bindTooltip(
+                `<div>
+                     Providence Catholic School-San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b7a8e05e360139c4bd37b74bcb8ebcaa = L.circleMarker(
+                [30.0392013, -95.5304723],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_b7a8e05e360139c4bd37b74bcb8ebcaa.bindTooltip(
+                `<div>
+                     Providence Classical School-Spring
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f48ccb7b78cc44f340e7c9d56d0da8e1 = L.circleMarker(
+                [31.7950001, -106.4381716],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_f48ccb7b78cc44f340e7c9d56d0da8e1.bindTooltip(
+                `<div>
+                     Radford School-El Paso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a5098dc772ac52227da1ab34c2e6b217 = L.circleMarker(
+                [31.5939757, -94.6157749],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_a5098dc772ac52227da1ab34c2e6b217.bindTooltip(
+                `<div>
+                     Regents Academy-Nacogdoches
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3b01c2d1ef7fe4c1d3e81586cddce978 = L.circleMarker(
+                [30.253408, -97.8418897],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_3b01c2d1ef7fe4c1d3e81586cddce978.bindTooltip(
+                `<div>
+                     Regents School of Austin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e328f480103661b86e95fe7ba2700800 = L.circleMarker(
+                [29.5979358, -98.3205329],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_e328f480103661b86e95fe7ba2700800.bindTooltip(
+                `<div>
+                     River City Believers Academy-Selma
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5c4631bccfe685816d6aa626ee17d0bd = L.circleMarker(
+                [29.6540546, -95.4522867],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_5c4631bccfe685816d6aa626ee17d0bd.bindTooltip(
+                `<div>
+                     Robert M. Beren Academy-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3db38a52e468837f6f518c5081a5be7d = L.circleMarker(
+                [30.0822106, -95.7338429],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_3db38a52e468837f6f518c5081a5be7d.bindTooltip(
+                `<div>
+                     Rosehill Christian School-Tomball
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b78c4fcd6ccc315cce88e02682bb76de = L.circleMarker(
+                [30.5085153, -97.691359],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_b78c4fcd6ccc315cce88e02682bb76de.bindTooltip(
+                `<div>
+                     Round Rock Christian Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5d0538943e21f2c33bd413f048e6bd9f = L.circleMarker(
+                [32.2460616, -101.4715375],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_5d0538943e21f2c33bd413f048e6bd9f.bindTooltip(
+                `<div>
+                     Runnels Academy High School-Big Spring
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c8b0d3fdf88d72ab6a559a1b13ea5e71 = L.circleMarker(
+                [29.4421815, -96.9400523],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_c8b0d3fdf88d72ab6a559a1b13ea5e71.bindTooltip(
+                `<div>
+                     Sacred Heart Catholic School-Hallettsville
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_985e563f2fecf44dab2e317ff6f169f0 = L.circleMarker(
+                [33.6550199, -97.3740301],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_985e563f2fecf44dab2e317ff6f169f0.bindTooltip(
+                `<div>
+                     Sacred Heart-Muenster
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c4c9fdd7658653ac64a31d830826d621 = L.circleMarker(
+                [29.5291479, -98.4262714],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_c4c9fdd7658653ac64a31d830826d621.bindTooltip(
+                `<div>
+                     Saint Mary's Hall-San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f6dd74e5b95a1cc93b87788d5bccd884 = L.circleMarker(
+                [31.3928963, -100.4341545],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_f6dd74e5b95a1cc93b87788d5bccd884.bindTooltip(
+                `<div>
+                     San Angelo Christian Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c63be80060226379dfe4ed12f412358c = L.circleMarker(
+                [29.6223389, -98.45887],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_c63be80060226379dfe4ed12f412358c.bindTooltip(
+                `<div>
+                     San Antonio Christian School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7a3c8be9436fd3067837c7e97f01e686 = L.circleMarker(
+                [35.2120102, -101.8742755],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_7a3c8be9436fd3067837c7e97f01e686.bindTooltip(
+                `<div>
+                     San Jacinto Christian Academy-Amarillo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8b97e6e525332b9414c5f5c7b68a5b6f = L.circleMarker(
+                [30.2405758, -97.7617888],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_8b97e6e525332b9414c5f5c7b68a5b6f.bindTooltip(
+                `<div>
+                     San Juan Diego Catholic HS-Austin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1cc66710c5586340fa0502ae993665b8 = L.circleMarker(
+                [29.9032913, -97.9916215],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_1cc66710c5586340fa0502ae993665b8.bindTooltip(
+                `<div>
+                     San Marcos Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fb8bac71d3f92ba6a6aef9b269f0c7c0 = L.circleMarker(
+                [29.9987464, -95.7625601],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_fb8bac71d3f92ba6a6aef9b269f0c7c0.bindTooltip(
+                `<div>
+                     Second Baptist School UM-Cypress
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_39ecd5c6ee6939e840649b65f6e9a33c = L.circleMarker(
+                [29.7548181, -95.5289932],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_39ecd5c6ee6939e840649b65f6e9a33c.bindTooltip(
+                `<div>
+                     Second Baptist School UM-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_05ab021e367250a7a458c21de209828d = L.circleMarker(
+                [29.7590487, -95.4993872],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_05ab021e367250a7a458c21de209828d.bindTooltip(
+                `<div>
+                     Second Baptist School-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_32c899f6656718ad92e04eadbc70ae69 = L.circleMarker(
+                [33.1204843, -97.1074658],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_32c899f6656718ad92e04eadbc70ae69.bindTooltip(
+                `<div>
+                     Selwyn School- Argyle
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_667b716f3d6cc11efcd1b3f32fd310e5 = L.circleMarker(
+                [32.9884056, -96.8044556],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_667b716f3d6cc11efcd1b3f32fd310e5.bindTooltip(
+                `<div>
+                     Shelton School-Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fd62e06fef3289019e5e2ecfe019afad = L.circleMarker(
+                [26.2695605, -98.2520973],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_fd62e06fef3289019e5e2ecfe019afad.bindTooltip(
+                `<div>
+                     South Texas Christian Academy-McAllen
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_85aa2e6a172e411571b185e49e171b88 = L.circleMarker(
+                [33.5284226, -101.8972411],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_85aa2e6a172e411571b185e49e171b88.bindTooltip(
+                `<div>
+                     Southcrest Christian School-Lubbock
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f87073d73152b9534390c4d317d8200e = L.circleMarker(
+                [32.6462896, -97.4394645],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_f87073d73152b9534390c4d317d8200e.bindTooltip(
+                `<div>
+                     Southwest Christian School-Fort Worth
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ab4d241f43ed558e2c3f4e8f6d6bbc26 = L.circleMarker(
+                [29.7067399, -95.5426069],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_ab4d241f43ed558e2c3f4e8f6d6bbc26.bindTooltip(
+                `<div>
+                     St. Agnes Academy-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4d3e6e4bf3f3bfd383d7d45b3772a2c2 = L.circleMarker(
+                [29.4597292, -98.4903893],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_4d3e6e4bf3f3bfd383d7d45b3772a2c2.bindTooltip(
+                `<div>
+                     St. Anthony Catholic High School-San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_41ab09114b0b99aeab6e87bf55b71bc7 = L.circleMarker(
+                [27.5118488, -99.4839027],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_41ab09114b0b99aeab6e87bf55b71bc7.bindTooltip(
+                `<div>
+                     St. Augustine-Laredo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7cb8ef3c34f2c1e349bac9618b797480 = L.circleMarker(
+                [31.6256984, -94.6309287],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_7cb8ef3c34f2c1e349bac9618b797480.bindTooltip(
+                `<div>
+                     St. Boniface Catholic Classical High School-Nacogdoches
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0ba47b1bf0c8163a4a75e3c7ca34625f = L.circleMarker(
+                [30.4913813, -97.7576045],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_0ba47b1bf0c8163a4a75e3c7ca34625f.bindTooltip(
+                `<div>
+                     St. Dominic Savio Catholic High School-Austin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a2c25c7508e0ea1eea832744c1980a44 = L.circleMarker(
+                [29.7404357, -95.5240659],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_a2c25c7508e0ea1eea832744c1980a44.bindTooltip(
+                `<div>
+                     St. Francis Episcopal School-Houston HS
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7c340f1ebd533712091941832297a6ef = L.circleMarker(
+                [27.7100391, -97.4300459],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_7c340f1ebd533712091941832297a6ef.bindTooltip(
+                `<div>
+                     St. John Paul II High School-Corpus Christi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e442c361bd06b150940243dc395363fd = L.circleMarker(
+                [29.8009895, -95.7711325],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_e442c361bd06b150940243dc395363fd.bindTooltip(
+                `<div>
+                     St. John XXIII College Preparatory-Katy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_97621a372c1f3c62dcb7ddb5eeffb2f1 = L.circleMarker(
+                [25.9179303, -97.5021368],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_97621a372c1f3c62dcb7ddb5eeffb2f1.bindTooltip(
+                `<div>
+                     St. Joseph Academy-Brownsville
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_be5347c911985c9f3bfd0310e280c787 = L.circleMarker(
+                [30.663761, -96.3647198],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_be5347c911985c9f3bfd0310e280c787.bindTooltip(
+                `<div>
+                     St. Joseph Catholic School-Bryan
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_487e852cc1595d7779574f52546f5d5a = L.circleMarker(
+                [28.8132475, -97.0037236],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_487e852cc1595d7779574f52546f5d5a.bindTooltip(
+                `<div>
+                     St. Joseph High School-Victoria
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_99cbebb27505aa14507e7a668bbbef0a = L.circleMarker(
+                [32.5324121, -94.7371791],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_99cbebb27505aa14507e7a668bbbef0a.bindTooltip(
+                `<div>
+                     St. Mary's Catholic School-Longview
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_f07fbdf7ecf217b1e95925819ac66f8a = L.circleMarker(
+                [30.2885219, -97.8753767],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_f07fbdf7ecf217b1e95925819ac66f8a.bindTooltip(
+                `<div>
+                     St. Michael's Catholic Preparatory School-Austin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2690b359e8d759dac2180c1594179c14 = L.circleMarker(
+                [29.4235927, -97.1658946],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_2690b359e8d759dac2180c1594179c14.bindTooltip(
+                `<div>
+                     St. Paul Catholic School-Shiner
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0f8aa8a56016d200ac16599837d66c68 = L.circleMarker(
+                [29.8434337, -95.4137318],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_0f8aa8a56016d200ac16599837d66c68.bindTooltip(
+                `<div>
+                     St. Pius X Catholic School-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c764f34c3673f75aa3185575f68bc41e = L.circleMarker(
+                [29.7631183, -95.4078632],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_c764f34c3673f75aa3185575f68bc41e.bindTooltip(
+                `<div>
+                     St. Thomas High School-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2c25ed04d657b10eccfa7444d6a9220e = L.circleMarker(
+                [29.6851824, -95.4647134],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_2c25ed04d657b10eccfa7444d6a9220e.bindTooltip(
+                `<div>
+                     St. Thomas' Episcopal School-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_523ac215221ff8a266604d1e6e3c2e4f = L.circleMarker(
+                [32.8296725, -97.0109538],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_523ac215221ff8a266604d1e6e3c2e4f.bindTooltip(
+                `<div>
+                     StoneGate Christian Academy-Irving
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4c32e7364da32674586fe3ace15707aa = L.circleMarker(
+                [30.4759259, -97.8445965],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_4c32e7364da32674586fe3ace15707aa.bindTooltip(
+                `<div>
+                     Summit Christian Academy-Cedar Park
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_dfe3078ee1c2406f8e72b0ee9eb0bb20 = L.circleMarker(
+                [32.7784761, -97.2089601],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_dfe3078ee1c2406f8e72b0ee9eb0bb20.bindTooltip(
+                `<div>
+                     Temple Christian School-Fort Worth
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_37011f9beb212079ada3df7b2b87a471 = L.circleMarker(
+                [30.2512642, -97.75122],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_37011f9beb212079ada3df7b2b87a471.bindTooltip(
+                `<div>
+                     Texas School for the Deaf-Austin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_84489e7c91fe51a2075bbb94119782b8 = L.circleMarker(
+                [33.6236474, -96.6497944],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_84489e7c91fe51a2075bbb94119782b8.bindTooltip(
+                `<div>
+                     Texoma Christian School-Sherman
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_fece9cff4ede66aeca1fe917d018e80a = L.circleMarker(
+                [29.5875174, -98.6449174],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_fece9cff4ede66aeca1fe917d018e80a.bindTooltip(
+                `<div>
+                     The Atonement Catholic Academy-San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3a02d0527c21a75d3b4a46b1ded9add6 = L.circleMarker(
+                [29.7470496, -95.5956443],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_3a02d0527c21a75d3b4a46b1ded9add6.bindTooltip(
+                `<div>
+                     The Briarwood School-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_356115808064161167df616c4cd52233 = L.circleMarker(
+                [32.1512766, -95.3305115],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_356115808064161167df616c4cd52233.bindTooltip(
+                `<div>
+                     The Brook Hill School-Bullard
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1dffd0b3f66c03f9f49bd94865c39e44 = L.circleMarker(
+                [29.5335087, -98.5244123],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_1dffd0b3f66c03f9f49bd94865c39e44.bindTooltip(
+                `<div>
+                     The Christian School at Castle Hills - San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_34805bc16a43cb18e4400e6ae20ba1dc = L.circleMarker(
+                [32.9265463, -96.7800785],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_34805bc16a43cb18e4400e6ae20ba1dc.bindTooltip(
+                `<div>
+                     The Covenant School-Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4516765a5a223494272b7608da0fe1a1 = L.circleMarker(
+                [33.0106532, -96.7701383],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_4516765a5a223494272b7608da0fe1a1.bindTooltip(
+                `<div>
+                     The Einstein School-Plano
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7790dd712b82c433f1f12086a6587ac4 = L.circleMarker(
+                [29.6753124, -95.4376802],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_7790dd712b82c433f1f12086a6587ac4.bindTooltip(
+                `<div>
+                     The Emery/Weiner School-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_2163ceef9e0a830500aae4a2cfb7a22b = L.circleMarker(
+                [32.8486289, -96.9301716],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_2163ceef9e0a830500aae4a2cfb7a22b.bindTooltip(
+                `<div>
+                     The Highlands School-Irving
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_aed9a729e0d8d0d847c4d1e3a99f67d1 = L.circleMarker(
+                [30.4693673, -97.8156212],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_aed9a729e0d8d0d847c4d1e3a99f67d1.bindTooltip(
+                `<div>
+                     The Master's Christian Academy-Cedar Park
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3e94d018a69ebf15b8f182cbac7507b2 = L.circleMarker(
+                [29.7456226, -95.6188787],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_3e94d018a69ebf15b8f182cbac7507b2.bindTooltip(
+                `<div>
+                     The Village School-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8b3c3168befc1c3eb981141457d1dfe4 = L.circleMarker(
+                [32.944615, -96.8380487],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_8b3c3168befc1c3eb981141457d1dfe4.bindTooltip(
+                `<div>
+                     The Westwood School-Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_7187f8c2adfdaab0155bf7e9933b8d56 = L.circleMarker(
+                [32.8955614, -96.810601],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_7187f8c2adfdaab0155bf7e9933b8d56.bindTooltip(
+                `<div>
+                     The Winston School-Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_efecfb4110c8a47029f660ad16bf526e = L.circleMarker(
+                [30.2053956, -95.4876626],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_efecfb4110c8a47029f660ad16bf526e.bindTooltip(
+                `<div>
+                     The Woodlands Christian Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_96c1141d2347938153aa672f2cd651b7 = L.circleMarker(
+                [29.6367492, -98.6054081],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_96c1141d2347938153aa672f2cd651b7.bindTooltip(
+                `<div>
+                     TMI-Episcopal-San Antonio
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5b985dbbc2f3bf2ea6a60d5d06bb4f82 = L.circleMarker(
+                [31.6145842, -102.9251489],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_5b985dbbc2f3bf2ea6a60d5d06bb4f82.bindTooltip(
+                `<div>
+                     Transformative Leadership Academy-Monahans
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d93f4027e4edff1da5aec566b55f989f = L.circleMarker(
+                [32.9836511, -96.83323],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_d93f4027e4edff1da5aec566b55f989f.bindTooltip(
+                `<div>
+                     Trinity Christian Academy-Addison
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_49240d3c5605aa4d69fe8587f758d1e3 = L.circleMarker(
+                [32.7356738, -97.6422589],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_49240d3c5605aa4d69fe8587f758d1e3.bindTooltip(
+                `<div>
+                     Trinity Christian Academy-Willow Park
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4c9ff82694dfd02ba933a30fba7c49e3 = L.circleMarker(
+                [33.5323717, -101.8700427],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_4c9ff82694dfd02ba933a30fba7c49e3.bindTooltip(
+                `<div>
+                     Trinity Christian School-Lubbock
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_903e0aa1244bb752f67a11f053ba9df4 = L.circleMarker(
+                [31.4148632, -100.4629519],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_903e0aa1244bb752f67a11f053ba9df4.bindTooltip(
+                `<div>
+                     Trinity Lutheran School-San Angelo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_5244a38c76ca5caff13ab97fa90c6cfc = L.circleMarker(
+                [32.4996648, -94.7252738],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_5244a38c76ca5caff13ab97fa90c6cfc.bindTooltip(
+                `<div>
+                     Trinity School of Texas-Longview
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_102e797a06945664c2c72b5673db7052 = L.circleMarker(
+                [32.0189824, -102.1307096],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_102e797a06945664c2c72b5673db7052.bindTooltip(
+                `<div>
+                     Trinity School-Midland
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0e2476fdd4bafe6b035f7d137d624149 = L.circleMarker(
+                [32.8779206, -96.8238972],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_0e2476fdd4bafe6b035f7d137d624149.bindTooltip(
+                `<div>
+                     Ursuline Academy-Dallas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d40d58f6020486ab824beb0a7c3aa810 = L.circleMarker(
+                [29.2144526, -99.7877376],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_d40d58f6020486ab824beb0a7c3aa810.bindTooltip(
+                `<div>
+                     Uvalde Classical Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0fefa5e2cc74ccf24518c7ff7a8323d5 = L.circleMarker(
+                [31.5330779, -97.1761077],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_0fefa5e2cc74ccf24518c7ff7a8323d5.bindTooltip(
+                `<div>
+                     Valor Preparatory Academy-Waco
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6600fd4610b89ab732ed710fdeaf52bc = L.circleMarker(
+                [32.9047555, -96.3582158],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_6600fd4610b89ab732ed710fdeaf52bc.bindTooltip(
+                `<div>
+                     Vandermont-Royse City
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b56ea44da009be64c03a9515d0cecafc = L.circleMarker(
+                [31.5427946, -97.2071485],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_b56ea44da009be64c03a9515d0cecafc.bindTooltip(
+                `<div>
+                     Vanguard College Preparatory-Waco
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_14951505e0b0e53bd0af444b8a687ecc = L.circleMarker(
+                [30.1632938, -97.9150659],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_14951505e0b0e53bd0af444b8a687ecc.bindTooltip(
+                `<div>
+                     Veritas Academy-Austin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c0ca718dc634171630d6683e78770a37 = L.circleMarker(
+                [32.7560681, -97.7724445],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_c0ca718dc634171630d6683e78770a37.bindTooltip(
+                `<div>
+                     Victory Baptist Academy-Weatherford
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4abb1486b93cbcc6522e8cc625a40195 = L.circleMarker(
+                [33.2400149, -97.59185],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_4abb1486b93cbcc6522e8cc625a40195.bindTooltip(
+                `<div>
+                     Victory Christian Academy-Decatur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_4476f9400016b8cb4c2428a033707bb1 = L.circleMarker(
+                [30.2484826, -97.7494963],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_4476f9400016b8cb4c2428a033707bb1.bindTooltip(
+                `<div>
+                     Waterloo School-Austin
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ec6e51de4c02caf84e50b3a49ecfe1ba = L.circleMarker(
+                [32.4077226, -96.8334857],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_ec6e51de4c02caf84e50b3a49ecfe1ba.bindTooltip(
+                `<div>
+                     Waxahachie Preparatory Academy
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_247b5d12870bccbbf8599b47b805cda1 = L.circleMarker(
+                [32.7434922, -97.8534616],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_247b5d12870bccbbf8599b47b805cda1.bindTooltip(
+                `<div>
+                     Weatherford Christian School
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3ea3d5df1fbca9c4696717737c3b729e = L.circleMarker(
+                [29.6677124, -95.4944953],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_3ea3d5df1fbca9c4696717737c3b729e.bindTooltip(
+                `<div>
+                     Westbury Christian School-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_27543ffdd3af2dd44067aeacbacad5e1 = L.circleMarker(
+                [33.8763622, -98.4974896],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_27543ffdd3af2dd44067aeacbacad5e1.bindTooltip(
+                `<div>
+                     Wichita Christian School-Wichita Falls
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3e4a10646eefa4734c500a1ca676a5ad = L.circleMarker(
+                [33.0278072, -96.4921467],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_3e4a10646eefa4734c500a1ca676a5ad.bindTooltip(
+                `<div>
+                     Wylie Preparatory Academy HS
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6d9c018aa3eea77581c0839ae6ec90dc = L.circleMarker(
+                [29.7139976, -95.4973722],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.9, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2, "stroke": true, "weight": 3}
+            ).addTo(map_dfc8a27184ad7f2c5e56bb6cfa61a7c6);
+        
+    
+            circle_marker_6d9c018aa3eea77581c0839ae6ec90dc.bindTooltip(
+                `<div>
+                     Xavier Academy-Houston
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>
